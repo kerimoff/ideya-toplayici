@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #faf7f2;
+  --color-card: #ffffff;
+  --color-stone: #e6dfd3;
+  --color-stone-deep: #8f8778; /* input outlines: 3:1 contrast on white */
+  --color-ink: #1d2320;
+  --color-muted: #5a635d;
+  --color-forest: #1f5e4b;
+  --color-forest-deep: #184c3c;
+  --color-sage: #ebf3ef;
+  --color-terracotta: #b94a2c;
+
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest;
+  }
+}
+
+@layer components {
+  .field-input {
+    @apply block min-h-12 w-full rounded-md border border-stone-deep bg-card px-3.5 text-base text-ink placeholder:text-muted/90 focus:border-forest focus:outline-1 focus:-outline-offset-2 focus:outline-forest aria-invalid:border-terracotta;
+  }
+
+  /* Ruled like an exercise book; the lines scroll together with the text. */
+  .field-ruled {
+    /* min-h-28 keeps three lines visible in browsers without field-sizing. */
+    @apply field-sizing-content min-h-28 resize-y py-2 leading-8;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      var(--color-stone) 31px 32px
+    );
+    background-attachment: local;
+    background-position: 0 6px;
+    background-repeat: no-repeat;
+  }
+}
