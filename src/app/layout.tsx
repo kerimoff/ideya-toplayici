@@ -13,7 +13,7 @@ const sans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
 });
 
-const title = "Öyrətməyi asanlaşdıracaq tətbiq hansı olardı?";
+const title = "İdeya dəftəri | Öyrətməyi nə asanlaşdırardı?";
 const description =
   "Müəllim, valideyn və təhsil işçilərinin ideyalarını toplayırıq. Ən faydalılarını seçib pulsuz tətbiqə çeviririk.";
 

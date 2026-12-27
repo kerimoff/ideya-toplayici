@@ -14,11 +14,10 @@ export function ErrorText({ id, children }: { id: string; children?: string }) {
 
 type FieldProps = { name: string; label: string; error?: string; optional?: boolean };
 
-function Label({ name, label, optional }: FieldProps) {
+function Label({ name, label }: FieldProps) {
   return (
-    <label htmlFor={name} className="mb-1.5 block font-medium">
+    <label htmlFor={name} className="mb-2 block font-semibold sm:text-[1.0625rem]">
       {label}
-      {optional && <span className="font-normal text-muted"> (istəyə bağlı)</span>}
     </label>
   );
 }
@@ -34,7 +33,7 @@ export function TextField({
   const errorId = `${name}-error`;
   return (
     <div>
-      <Label name={name} label={label} optional={optional} />
+      {!optional && <Label name={name} label={label} />}
       <input
         {...input}
         id={name}
@@ -60,11 +59,12 @@ export function TextArea({
   const errorId = `${name}-error`;
   return (
     <div>
-      <Label name={name} label={label} optional={optional} />
+      {!optional && <Label name={name} label={label} />}
       <textarea
         {...textarea}
         id={name}
         name={name}
+        aria-label={optional ? label : undefined}
         aria-required={!optional}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}

@@ -60,8 +60,8 @@ const fields = z.object({
     .default("")
     .transform(cleanLine)
     .pipe(z.union([z.literal(""), z.email().max(150, "E-poçt ünvanı 150 simvoldan uzun olmamalıdır.")], { error: EMAIL_INVALID })),
-  what: requiredText("Tətbiqin nə edəcəyini bir az ətraflı yazın (ən azı 10 simvol)."),
-  why: requiredText("Bunun niyə lazım olduğunu bir az ətraflı yazın (ən azı 10 simvol)."),
+  what: requiredText("Tətbiqin sizə necə kömək edəcəyini bir az ətraflı yazın (ən azı 10 simvol)."),
+  why: requiredText("Qarşılaşdığınız çətinliyi bir az ətraflı yazın (ən azı 10 simvol)."),
   how: z
     .string({ error: "Mətni yoxlayın." })
     .default("")
@@ -79,15 +79,25 @@ function isBlank(value: unknown) {
   return value == null || (typeof value === "string" && cleanLine(value) === "");
 }
 
-/** Shared by the form and the API, so both always apply the same rules and messages. */
-export function validateSubmission(input: unknown): Result {
-  const result = fields.safeParse(input);
-  const fieldErrors: FieldErrors = {};
+const ideaFields = fields.pick({ why: true, what: true, how: true });
 
-  for (const issue of result.error?.issues ?? []) {
+function errorsFrom(error?: z.ZodError): FieldErrors {
+  const fieldErrors: FieldErrors = {};
+  for (const issue of error?.issues ?? []) {
     const field = issue.path[0] as keyof Submission | undefined;
     if (field) fieldErrors[field] ??= issue.message;
   }
+  return fieldErrors;
+}
+
+export function validateIdea(input: Record<string, unknown>): FieldErrors {
+  return errorsFrom(ideaFields.safeParse(input).error);
+}
+
+/** Shared by the form and the API, so both always apply the same rules and messages. */
+export function validateSubmission(input: unknown): Result {
+  const result = fields.safeParse(input);
+  const fieldErrors = errorsFrom(result.error);
 
   // Checked outside the schema: Zod skips object-level rules while any field is invalid,
   // and people should see every problem at once.

@@ -28,21 +28,112 @@
 }
 
 @layer components {
+  .text-action {
+    @apply flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 text-sm font-medium text-forest hover:text-forest-deep hover:underline;
+  }
+
+  .text-action::-webkit-details-marker {
+    display: none;
+  }
+
+  .primary-action {
+    @apply flex min-h-12 cursor-pointer items-center justify-center gap-3.5 rounded-lg bg-forest px-5 py-2 font-medium text-card transition-colors hover:bg-forest-deep disabled:cursor-wait disabled:bg-forest-deep;
+  }
+
+  .notebook {
+    @apply rounded-[14px] border border-stone bg-card px-4 py-5 sm:px-8 sm:py-6;
+    box-shadow:
+      0 3px 0 -1px white,
+      0 3px 0 var(--color-stone),
+      0 8px 18px #50432909;
+  }
+
+  .steps {
+    @apply mb-4 flex items-center gap-2.5 border-b border-dashed border-stone pb-4 text-sm font-medium text-muted sm:mb-5 sm:gap-3.5 sm:pb-5 sm:text-base;
+  }
+
+  .steps li {
+    @apply flex scroll-mt-12 items-center gap-1.5 outline-none aria-[current=step]:text-forest sm:gap-2;
+  }
+
+  .steps li:first-child::after {
+    content: "";
+    @apply ml-1 h-px w-5 bg-stone sm:w-9;
+  }
+
+  .steps span {
+    @apply grid size-6.5 place-items-center rounded-full bg-paper font-semibold sm:size-7.5;
+  }
+
+  .steps [aria-current] span {
+    @apply bg-forest text-card;
+  }
+
+  .steps li:first-child:not([aria-current]) span {
+    @apply bg-sage text-forest;
+  }
+
+  /* Only offer another example while at least one prompt is visible. */
+  .idea-fields:has(#why:not(:placeholder-shown)):has(#what:not(:placeholder-shown))
+    button[type="button"] {
+    visibility: hidden;
+  }
+
   .field-input {
-    @apply block min-h-12 w-full rounded-md border border-stone-deep bg-card px-3.5 text-base text-ink placeholder:text-muted/90 focus:border-forest focus:outline-1 focus:-outline-offset-2 focus:outline-forest aria-invalid:border-terracotta;
+    @apply block min-h-12 w-full scroll-mt-20 rounded-lg border border-stone-deep bg-card px-3 text-base text-ink placeholder:text-muted focus:border-forest focus:outline-1 focus:-outline-offset-2 focus:outline-forest aria-invalid:border-terracotta;
   }
 
   /* Ruled like an exercise book; the lines scroll together with the text. */
   .field-ruled {
     /* min-h-28 keeps three lines visible in browsers without field-sizing. */
-    @apply field-sizing-content min-h-28 resize-y py-2 leading-8;
+    @apply field-sizing-content min-h-28 max-h-64 resize-y py-2 leading-8 sm:min-h-26 sm:leading-7.5;
     background-image: repeating-linear-gradient(
       to bottom,
-      transparent 0 31px,
-      var(--color-stone) 31px 32px
+      transparent 0 calc(1lh - 1px),
+      #e6ebe7 calc(1lh - 1px) 1lh
     );
     background-attachment: local;
     background-position: 0 6px;
     background-repeat: no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .form-page {
+    animation: turn-page 180ms ease-out;
+  }
+
+  .checkmark {
+    stroke-dasharray: 1;
+    animation: check 300ms ease-out;
+  }
+
+  .paper-plane {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: fly 750ms ease-out;
+  }
+}
+
+@keyframes turn-page {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate(-95px, 30px) rotate(15deg);
+  }
+  65% {
+    transform: translate(-22px, 5px) rotate(-8deg);
   }
 }

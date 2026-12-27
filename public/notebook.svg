@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 218" aria-hidden="true" fill="none" stroke="#233f35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(-6 145 146)">
+    <path d="M21 171Q121 204 258 174Q179 212 21 171" fill="#e7dfcc" stroke="none"/>
+    <path d="M24 113L130 139L230 109L258 174Q202 170 150 196Q139 201 131 195Q84 175 19 176Z" fill="#1f5e4b"/>
+    <path d="M33 106Q90 104 135 132Q170 110 225 102L248 168Q198 164 141 189Q80 166 26 170Z" fill="#f3e5c4"/>
+    <path d="M37 106Q99 103 135 132Q175 99 222 100L243 163Q197 159 141 188Q94 161 30 165Z" fill="#fffae9"/>
+    <path d="M43 99Q92 91 135 132Q164 96 214 91L238 157Q187 155 141 188Q94 154 35 159Z" fill="#fffef9"/>
+    <path d="M135 132Q135 157 141 188M140 183L143 137M130 136L136 179" stroke-width="1.5"/>
+    <path d="M52 115Q83 110 115 131M52 126Q82 123 113 141M51 137Q78 135 99 145M158 132Q177 115 204 111M159 142Q186 122 210 122M160 153Q182 138 196 136" stroke="#91aaa0" stroke-width="2"/>
+    <path d="M80 164L75 191L87 186L96 195L100 169" fill="#df7850"/>
+    <path d="M149 188Q193 167 236 167M39 168Q86 166 127 183" stroke-width="1.2"/>
+  </g>
+  <path d="M127 102C96 94 99 53 130 61C155 67 141 93 125 76C113 63 137 38 169 39" stroke-dasharray="4 6" stroke-width="2"/>
+  <g transform="rotate(6 213 49)">
+    <path d="M166 37L257 12L218 83L202 57L193 71L189 49Z" fill="#f7be55"/>
+    <path d="M189 49L257 12L202 57L193 71Z" fill="#fff4d6"/>
+    <path d="M193 71L202 57L207 65Z" fill="#1f5e4b"/>
+  </g>
+  <g transform="rotate(-31 68 78)">
+    <rect x="60" y="34" width="17" height="72" rx="3" fill="#f6bd55"/>
+    <path d="M60 106L68 127L77 106Z" fill="#ffe4ba"/>
+    <path d="M65 119L68 127L71 119Z" fill="#203d34"/>
+    <path d="M60 44V36Q60 31 65 31H72Q77 31 77 36V44Z" fill="#df7850"/>
+    <path d="M60 44H77V51H60Z" fill="#d0dfcf"/>
+    <path d="M66 52V104M72 52V104" stroke-width="1.3"/>
+  </g>
+  <path d="M16 91L30 95M30 74L39 83M89 25L91 37M105 29L101 38M249 89L260 83M252 102L268 101" stroke="#bc5833" stroke-width="3"/>
+</svg>

@@ -1,11 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { MAX_TEXT, validateSubmission } from "@/lib/submission";
+import { MAX_TEXT, validateIdea, validateSubmission } from "@/lib/submission";
 import { validInput } from "./helpers";
 
 function errorsFor(change: Record<string, unknown>) {
   const result = validateSubmission({ ...validInput, ...change });
   return result.ok ? [] : Object.keys(result.fieldErrors);
 }
+
+describe("validateIdea", () => {
+  it("checks only the idea before asking for contact details", () => {
+    const { why, what } = validInput;
+    expect(validateIdea({ why, what })).toEqual({});
+    expect(validateIdea({ why, what, email: "invalid" })).toEqual({});
+    expect(validateSubmission({ why, what }).ok).toBe(false);
+  });
+
+  it("uses the same validation messages and limits as the final submission", () => {
+    const idea = { why: "  ", what: "qısa", how: "ə".repeat(MAX_TEXT + 1) };
+    const result = validateSubmission({ ...validInput, ...idea });
+    expect(Object.keys(validateIdea(idea)).sort()).toEqual(["how", "what", "why"]);
+    expect(validateIdea(idea)).toEqual(!result.ok && result.fieldErrors);
+  });
+});
 
 describe("validateSubmission", () => {
   it("keeps every Azerbaijani letter intact", () => {
